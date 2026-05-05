@@ -1,5 +1,5 @@
 /*
-  Plant Watering System - Arduino Uno
+  Plant Watering System - Arduino Nano
 
   Default mode:
   - Open solenoid valve for VALVE_OPEN_MS every WATER_INTERVAL_MS.
@@ -60,9 +60,6 @@ void setup() {
   pinMode(MOISTURE_PIN, INPUT);
 
   Serial.begin(9600);
-  while (!Serial) {
-    ;
-  }
 
   Serial.println("Plant watering system started.");
   Serial.print("Mode: ");

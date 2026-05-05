@@ -1,4 +1,4 @@
-# Plant Watering System (Arduino Uno)
+# Plant Watering System (Arduino Nano)
 
 An automated physical watering system that uses a sealed bottle reservoir, gravity-fed tubing, and an Arduino-controlled solenoid valve to water plants at regular intervals.
 
@@ -25,7 +25,7 @@ This prototype is designed to:
 
 ### Electronics design
 
-- **Controller**: Arduino Uno.
+- **Controller**: Arduino Nano.
 - **Actuation**: Solenoid valve driven through a transistor/MOSFET stage (never directly from an Arduino pin).
 - **Protection**: Flyback diode across valve coil.
 - **Optional sensor**: Soil moisture sensor on an analog input for future adaptive watering.
@@ -41,10 +41,11 @@ This prototype is designed to:
 
 1. Build the hydraulic assembly and electronics following `docs/hardware.md`.
 2. Open `arduino/watering_system/watering_system.ino` in the Arduino IDE.
-3. Select **Board: Arduino Uno** and the correct USB port.
-4. Upload firmware.
-5. Open Serial Monitor at 9600 baud to confirm timing and cycle events.
-6. Calibrate valve open duration using `docs/calibration.md`.
+3. Select **Board: Arduino Nano** and the correct USB port.
+4. If upload fails on a classic Nano clone, set **Processor: ATmega328P (Old Bootloader)**.
+5. Upload firmware.
+6. Open Serial Monitor at 9600 baud to confirm timing and cycle events.
+7. Calibrate valve open duration using `docs/calibration.md`.
 
 ## 5. Prototype Firmware Behavior
 
