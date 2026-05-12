@@ -11,6 +11,9 @@
 - 1x Water reservoir bottle with screw cap/lid
 - 2x 3 mm tubes (air inlet and water outlet)
 - 1x Optional soil moisture sensor module
+- 1x Keepalive LED (any standard 3 to 5 mm LED)
+- 1x Status LED (any standard 3 to 5 mm LED)
+- 2x Current-limiting resistors for LEDs (typically 220 ohm to 1 kohm)
 - 1x Enclosure (plastic preferred for prototype)
 
 ## 2. Hydraulic Assembly
@@ -48,6 +51,17 @@
 - Sensor `VCC` -> 5V.
 - Sensor `GND` -> GND.
 
+### LED indicators
+
+- Keepalive LED:
+   - Arduino Nano `D7` -> resistor -> LED anode.
+   - LED cathode -> GND.
+   - Firmware pulses this LED 10 s on / 10 s off to keep USB battery packs from auto-shutdown at low current draw.
+- Valve status LED:
+   - Arduino Nano `D6` -> resistor -> LED anode.
+   - LED cathode -> GND.
+   - Firmware mirrors valve state, so the LED is on whenever the valve is commanded open.
+
 ## 4. Arduino Nano Wiring Map
 
 Use this quick map while wiring on a breadboard.
@@ -55,6 +69,8 @@ Use this quick map while wiring on a breadboard.
 | System signal | Arduino Nano pin | Notes |
 |---|---|---|
 | Valve driver control | D8 | Digital output to MOSFET gate resistor |
+| Keepalive LED | D7 | Pulsed 10 s on / 10 s off to maintain battery pack output |
+| Valve status LED | D6 | ON while valve is active |
 | Moisture analog input | A0 | Optional sensor analog output |
 | Logic/sensor power | 5V | Only for low-current electronics |
 | Common ground | GND | Must be shared with valve supply ground |
@@ -78,6 +94,14 @@ Optional moisture sensor:
    AO  -> Nano A0
    VCC -> Nano 5V
    GND -> Nano GND
+
+Keepalive LED (with resistor):
+   Nano D7 -> R -> LED anode
+   LED cathode -> Nano GND
+
+Valve status LED (with resistor):
+   Nano D6 -> R -> LED anode
+   LED cathode -> Nano GND
 ```
 
 ## 5. Arduino Nano Power Recommendations

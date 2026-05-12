@@ -28,6 +28,8 @@ This prototype is designed to:
 - **Controller**: Arduino Nano.
 - **Actuation**: Solenoid valve driven through a transistor/MOSFET stage (never directly from an Arduino pin).
 - **Protection**: Flyback diode across valve coil.
+- **Keepalive load**: LED on digital pin D7 pulses to prevent USB battery auto-shutdown at low idle current.
+- **Valve activity indicator**: LED on digital pin D6 mirrors valve state for quick visual diagnostics.
 - **Optional sensor**: Soil moisture sensor on an analog input for future adaptive watering.
 
 ## 3. Repository Layout
@@ -51,9 +53,11 @@ This prototype is designed to:
 
 Default behavior is fixed-time watering:
 
-- Every 24 hours, open valve for 10 seconds.
+- Every 24 hours, open valve for 20 minutes.
 - Print status and cycle count to Serial.
 - Keep valve closed at all other times.
+- Pulse keepalive LED continuously (10 s on / 10 s off).
+- Turn status LED on whenever valve is commanded open.
 
 Alternative optional behavior (compile-time flag):
 
